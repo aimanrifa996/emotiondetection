@@ -1,0 +1,122 @@
+﻿python : C:\Users\padma\AppData\Loc
+al\Programs\Python\Python313\Lib\si
+te-packages\fer\fer.py:37: 
+UserWarning: pkg_resources is 
+deprecated as an API. See https://s
+etuptools.pypa.io/en/latest/pkg_res
+ources.html. The pkg_resources 
+package is slated for removal as 
+early as 2025-11-30. Refrain from 
+using this package or pin to 
+Setuptools<81.
+At line:1 char:1
++ python app.py 2>&1 | Out-File 
+-Encoding utf8 app_error.txt
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotS 
+   pecified: (C:\Users\padma\...   
+  Setuptools<81.:String) [], Rem   
+ oteException
+    + FullyQualifiedErrorId : Nati 
+   veCommandError
+ 
+  import pkg_resources
+2025-11-20 22:21:08.285235: I 
+tensorflow/core/util/port.cc:153] 
+oneDNN custom operations are on. 
+You may see slightly different 
+numerical results due to 
+floating-point round-off errors 
+from different computation orders. 
+To turn them off, set the 
+environment variable 
+`TF_ENABLE_ONEDNN_OPTS=0`.
+2025-11-20 22:21:11.242963: I 
+tensorflow/core/util/port.cc:153] 
+oneDNN custom operations are on. 
+You may see slightly different 
+numerical results due to 
+floating-point round-off errors 
+from different computation orders. 
+To turn them off, set the 
+environment variable 
+`TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\pa
+dma\AppData\Local\Programs\Python\P
+ython313\Lib\site-packages\tf_keras
+\src\losses.py:2976: The name tf.lo
+sses.sparse_softmax_cross_entropy 
+is deprecated. Please use tf.compat
+.v1.losses.sparse_softmax_cross_ent
+ropy instead.
+
+Traceback (most recent call last):
+  File "C:\Users\padma\OneDrive\Dok
+umen\mood\app.py", line 8, in 
+<module>
+    from music_recommender import 
+MusicRecommender
+  File "C:\Users\padma\OneDrive\Dok
+umen\mood\music_recommender.py", 
+line 6, in <module>
+    load_dotenv()
+    ~~~~~~~~~~~^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\main.py", line 
+384, in load_dotenv
+    return dotenv.set_as_environmen
+t_variables()
+           ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\main.py", line 
+104, in 
+set_as_environment_variables
+    if not self.dict():
+           ~~~~~~~~~^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\main.py", line 
+87, in dict
+    resolve_variables(raw_values, 
+override=self.override)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\main.py", line 
+250, in resolve_variables
+    for name, value in values:
+                       ^^^^^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\main.py", line 
+96, in parse
+    for mapping in with_warn_for_in
+valid_lines(parse_stream(stream)):
+                   ~~~~~~~~~~~~~~~~
+~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\main.py", line 
+36, in with_warn_for_invalid_lines
+    for mapping in mappings:
+                   ^^^^^^^^
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\parser.py", line 
+180, in parse_stream
+    reader = Reader(stream)
+  File "C:\Users\padma\AppData\Loca
+l\Programs\Python\Python313\Lib\sit
+e-packages\dotenv\parser.py", line 
+71, in __init__
+    self.string = stream.read()
+                  ~~~~~~~~~~~^^
+  File "<frozen codecs>", line 
+325, in decode
+UnicodeDecodeError: 'utf-8' codec 
+can't decode byte 0xff in position 
+0: invalid start byte

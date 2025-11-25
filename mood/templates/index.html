@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Music Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>Mood Music</h1>
+                    <p>Let your face decide the playlist.</p>
+                </div>
+                <div class="header-right">
+                    <div class="language-selector-compact">
+                        <label for="language-select">🌐</label>
+                        <select id="language-select" class="language-dropdown-compact">
+                            <option value="english">English</option>
+                            <option value="kannada">ಕನ್ನಡ</option>
+                            <option value="telugu">తెలుగు</option>
+                            <option value="tamil">தமிழ்</option>
+                            <option value="hindi">हिंदी</option>
+                        </select>
+                    </div>
+                    <div class="user-menu">
+                        <span class="username">👤 {{ username }}</span>
+                        <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <img src="{{ url_for('video_feed') }}" alt="Webcam Feed" id="video-feed">
+                    <div class="overlay" id="overlay">
+                        <span id="emotion-display">Detecting...</span>
+                    </div>
+                </div>
+                <button id="recommend-btn" class="btn-primary">
+                    <span class="btn-text">Get Recommendations</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </div>
+
+            <div id="results-section" class="hidden">
+                <h2>Recommended for <span id="detected-emotion" class="highlight">...</span></h2>
+                <div class="video-grid" id="video-grid">
+                    <!-- Video cards will be injected here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenCV, FER, and YouTube Data API</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

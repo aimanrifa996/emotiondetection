@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Detect Emotion - Mood Music{% endblock %}
+
+{% block content %}
+<div class="detect-container">
+    <h1 class="page-title">Detect Your Emotion</h1>
+    <p class="page-subtitle">Allow webcam access and let our AI analyze your facial expression</p>
+
+    <div class="video-section">
+        <div class="video-wrapper">
+            <img src="{{ url_for('video_feed') }}" alt="Webcam Feed" id="video-feed">
+            <div class="overlay" id="overlay">
+                <span id="emotion-display">Detecting...</span>
+            </div>
+        </div>
+        <button id="detect-btn" class="btn-primary">
+            <span class="btn-text">Detect Emotion</span>
+            <div class="loader" id="loader"></div>
+        </button>
+    </div>
+</div>
+
+<style>
+    .detect-container {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+    }
+
+    .video-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .video-wrapper {
+        position: relative;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        width: 100%;
+        max-width: 640px;
+        aspect-ratio: 4/3;
+        background: #000;
+    }
+
+    #video-feed {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .overlay {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const detectBtn = document.getElementById('detect-btn');
+        const loader = document.getElementById('loader');
+        const btnText = document.querySelector('.btn-text');
+
+        detectBtn.addEventListener('click', async () => {
+            detectBtn.disabled = true;
+            loader.style.display = 'block';
+            btnText.textContent = 'Analyzing...';
+
+            try {
+                const response = await fetch('/api/detect_emotion');
+                const data = await response.json();
+
+                if (!response.ok || data.error) {
+                    // Show user-friendly error message
+                    const errorMsg = data.message || data.error || 'Failed to detect emotion';
+                    alert(errorMsg);
+                    return;
+                }
+
+                if (data.success) {
+                    // Redirect to recommendations page
+                    window.location.href = '/recommendations';
+                } else {
+                    alert('Unexpected response from server. Please try again.');
+                }
+
+            } catch (error) {
+                console.error('Error detecting emotion:', error);
+                alert('Failed to detect emotion. Please try again.');
+            } finally {
+                detectBtn.disabled = false;
+                loader.style.display = 'none';
+                btnText.textContent = 'Detect Emotion';
+            }
+        });
+    });
+</script>
+{% endblock %}

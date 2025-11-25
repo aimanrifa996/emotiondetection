@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\padma\OneDrive\Dokumen\mood\debug_fer.py", line 6, in <module>
+    from fer import FER
+ImportError: cannot import name 'FER' from 'fer' (C:\Users\padma\AppData\Local\Programs\Python\Python313\Lib\site-packages\fer\__init__.py)

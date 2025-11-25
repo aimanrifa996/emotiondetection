@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mood Music{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navigation.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>🎵 Mood Music</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('home') }}"
+                        class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('detect') }}"
+                        class="nav-link {% if request.endpoint == 'detect' %}active{% endif %}">Detect</a></li>
+                <li><a href="{{ url_for('profile') }}"
+                        class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">Profile</a></li>
+            </ul>
+            <div class="nav-language">
+                <select id="nav-language-selector" class="nav-language-dropdown" onchange="changeLanguage(this.value)">
+                    <option value="english" {% if session.get('language', 'english' )=='english' %}selected{% endif %}>
+                        🇬🇧 English</option>
+                    <option value="kannada" {% if session.get('language')=='kannada' %}selected{% endif %}>🇮🇳 ಕನ್ನಡ
+                    </option>
+                    <option value="telugu" {% if session.get('language')=='telugu' %}selected{% endif %}>🇮🇳 తెలుగు
+                    </option>
+                    <option value="tamil" {% if session.get('language')=='tamil' %}selected{% endif %}>🇮🇳 தமிழ்
+                    </option>
+                    <option value="hindi" {% if session.get('language')=='hindi' %}selected{% endif %}>🇮🇳 हिंदी
+                    </option>
+                </select>
+            </div>
+            <div class="nav-user">
+                <span class="username">👤 {{ current_user.username }}</span>
+                <a href="{{ url_for('logout') }}" class="btn-logout-nav">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="app-footer">
+        <p>Powered by OpenCV, FER, and YouTube Data API</p>
+    </footer>
+
+    <script>
+        function changeLanguage(language) {
+            fetch('/update_language', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'language=' + language
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Show a brief notification
+                        const notification = document.createElement('div');
+                        notification.className = 'language-notification';
+                        notification.textContent = 'Language updated to ' + language.charAt(0).toUpperCase() + language.slice(1);
+                        document.body.appendChild(notification);
+                        setTimeout(() => notification.remove(), 2000);
+                    }
+                })
+                .catch(error => console.error('Error updating language:', error));
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

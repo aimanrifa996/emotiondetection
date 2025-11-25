@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Mood Music{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero-section">
+        <h1 class="hero-title">Welcome to Mood Music</h1>
+        <p class="hero-subtitle">Let your emotions guide your playlist</p>
+        <p class="hero-description">
+            Our AI-powered emotion detection analyzes your facial expressions and recommends
+            music that matches your mood in multiple languages including English, Kannada, Telugu, and Tamil.
+        </p>
+        <a href="{{ url_for('detect') }}" class="btn-hero">Start Detecting →</a>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">😊</div>
+            <h3>Emotion Detection</h3>
+            <p>Advanced AI analyzes your facial expressions in real-time</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎵</div>
+            <h3>Smart Recommendations</h3>
+            <p>Get personalized music suggestions based on your mood</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Multi-Language</h3>
+            <p>Enjoy music in English, Kannada, Telugu, and Tamil</p>
+        </div>
+    </div>
+
+    <div class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Detect Your Emotion</h4>
+                <p>Allow webcam access and let our AI analyze your expression</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Choose Language</h4>
+                <p>Select your preferred language from the profile settings</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Enjoy Music</h4>
+                <p>Get personalized recommendations and discover new songs</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .home-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .hero-section {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 600;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+    }
+
+    .btn-hero {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        padding: 1rem 2.5rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 3rem;
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-hero:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 4rem 0;
+    }
+
+    .feature-card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 1rem;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+        color: var(--text-main);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .how-it-works {
+        margin: 4rem 0;
+        text-align: center;
+    }
+
+    .how-it-works h2 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--text-main);
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .step {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0 auto 1rem;
+    }
+
+    .step h4 {
+        color: var(--text-main);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .step p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+{% endblock %}

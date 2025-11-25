@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Mood Music{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h1 class="page-title">Your Profile</h1>
+    <p class="page-subtitle">Manage your account settings and preferences</p>
+
+    <div class="profile-grid">
+        <div class="profile-card">
+            <h3>Account Information</h3>
+            <div class="info-row">
+                <span class="info-label">Username:</span>
+                <span class="info-value">{{ current_user.username }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">{{ current_user.email }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Member Since:</span>
+                <span class="info-value">{{ current_user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h3>Language Preference</h3>
+            <p class="card-description">Select your preferred language for music recommendations</p>
+            <form method="POST" action="{{ url_for('update_language') }}">
+                <div class="form-group">
+                    <select name="language" id="language-select" class="language-dropdown">
+                        <option value="english" {% if session.get('language', 'english' )=='english' %}selected{% endif
+                            %}>English</option>
+                        <option value="kannada" {% if session.get('language')=='kannada' %}selected{% endif %}>ಕನ್ನಡ
+                            (Kannada)</option>
+                        <option value="telugu" {% if session.get('language')=='telugu' %}selected{% endif %}>తెలుగు
+                            (Telugu)</option>
+                        <option value="tamil" {% if session.get('language')=='tamil' %}selected{% endif %}>தமிழ் (Tamil)
+                        </option>
+                        <option value="hindi" {% if session.get('language')=='hindi' %}selected{% endif %}>हिंदी (Hindi)
+                        </option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Preference</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .profile-grid {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .profile-card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .profile-card h3 {
+        color: var(--text-main);
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .card-description {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .info-value {
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .language-dropdown {
+        width: 100%;
+        background: var(--bg-color);
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.875rem 1rem;
+        border-radius: 0.75rem;
+        font-size: 1rem;
+        font-family: 'Outfit', sans-serif;
+        cursor: pointer;
+        transition: border-color 0.2s;
+    }
+
+    .language-dropdown:hover {
+        border-color: var(--primary);
+    }
+
+    .language-dropdown:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,11 @@
+flask
+opencv-python
+python-dotenv
+google-api-python-client
+tensorflow
+fer
+waitress
+flask-login
+flask-sqlalchemy
+flask-wtf
+email-validator
